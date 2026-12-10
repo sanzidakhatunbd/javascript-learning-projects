@@ -8,17 +8,17 @@ paletteContainer.addEventListener("click", (e) => {
         const hexValue = e.target.previousElementSibling.textContent;
 
         navigator.clipboard.writeText(hexValue)
-        .then(() => showCopySucess(e.target))
+        .then(() => showCopySuccess(e.target))
         .catch((err) => alert(err));
     } else if (e.target.classList.contains("color")) {
         const hexValue = e.target.nextElementSibling.querySelector(".hex-value").textContent;
         navigator.clipboard.writeText(hexValue)
-        .then(() => showCopySucess(e.target.nextElementSibling(".copy-btn")))
+        .then(() => showCopySuccess(e.target.nextElementSibling.querySelector(".copy-btn")))
         .catch((err) => alert(err));
     }
 });
 
-function showCopySucess(element) {
+function showCopySuccess(element) {
     element.classList.remove("far", "fa-copy");
     element.classList.add("fas", "fa-check");
 
@@ -45,8 +45,8 @@ function generateRandomColor() {
     const letters = "0123456789ABCDEF";
     let color = "#";
 
-    for (i = 0; i < 6; i++) {
-        color += letters[Math.random() * 16];
+    for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
     }
     return color;
 }
