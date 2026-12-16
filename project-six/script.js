@@ -34,7 +34,7 @@ function checkLength(input, min, max) {
         showError(input, `${formatFieldName(input)} must be at least ${min} characters.`);
         return false;
     } else if (input.value.length > max) {
-        showError(input, `${formatFieldName(input)} must be at less ${max} characters.`);
+        showError(input, `${formatFieldName(input)} must be at most ${max} characters.`);
         return false;
     } else {
         showSuccess(input);
@@ -42,10 +42,10 @@ function checkLength(input, min, max) {
     }
 }
 
-function checkEmail(email) {
+function checkEmail(input) {
     //email regex that covers most common email formats
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (emailRegex.test(email.value.trim())) {
+    if (emailRegex.test(input.value.trim())) {
         showSuccess(input);
         return true;
     } else {
@@ -81,16 +81,17 @@ function checkRequired(inputArray) {
 //format feildname with proper capitalization
 function formatFieldName(input) {
     //input id: username -> Username
-    return input.id.charAt(0).toUpperCase() + input.id.slice(1);
+    const name = input.id.replace(/[A-Z]/g, " $1");
+    return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 function showError(input, message) {
     const formGroup = input.parentElement;
-    formGroup.className = "from-group error";
+    formGroup.className = "form-group error";
     const small = formGroup.querySelector("small");
     small.innerText = message;
 }
 function showSuccess(input) {
     const formGroup = input.parentElement;
-    formGroup.className = "from-group success";
+    formGroup.className = "form-group success";
 }
