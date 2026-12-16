@@ -62,7 +62,7 @@ function loadBookmarks() {
 }
 
 function removeBookmarkFormStorage(name, url) {
-    const bookmarks = getBookmarkFormStorage();
+    let bookmarks = getBookmarkFormStorage();
     bookmarks = bookmarks.filter((bookmark) => bookmark.name !== name || bookmark.url !== url);
     localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
 }
