@@ -31,6 +31,8 @@ function addTodo(text) {
     }
     todos.push(todo);
     saveTodos();
+    renderTodos();
+    taskInput.value = "";
 }
 
 function saveTodos() {
@@ -41,14 +43,14 @@ function saveTodos() {
 
 function updateItemsCount() {
     const uncompletedTodos = todos.filter((todo) => !todo.completed);
-    itemsLeft.textContent = `${uncompletedTodos.length} item${uncompletedTodos.length !== 1 ? "s" : ""
+    itemsLeft.textContent = `${uncompletedTodos?.length} item${uncompletedTodos?.length !== 1 ? "s" : ""
         } left`;
 }
 
 function checkEmptyState() {
     const filteredTodos = filterTodos(currentFilter);
-    if (filteredTodos.length === 0) emptyState.classList.remove("hidden")
-    else emptyState.classList.add("hidden")
+    if (filteredTodos.length === 0) emptyState.classList.remove("hidden");
+    else emptyState.classList.add("hidden");
 }
 
 function filterTodos(filter) {
@@ -58,7 +60,7 @@ function filterTodos(filter) {
         case "completed":
             return todos.filter((todo) => todo.completed);
         default:
-            todos;
+            return todos;
     }
 }
 
@@ -95,8 +97,71 @@ function renderTodos() {
         deleteBtn.classList.add("delete-btn");
         deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
         deleteBtn.addEventListener("click", () => deleteTodo(todo.id));
+
+        todoItem.appendChild(checkboxContainer);
+        todoItem.appendChild(todoText);
+        todoItem.appendChild(deleteBtn);
+
+        todosList.appendChild(todoItem);
     })
 }
 
-function clearCompleted() {}
-function toggleTodo(id) {}
+function clearCompleted() {
+    todos = todos.filter((todo) => !todo.completed);
+    saveTodos();
+    renderTodos();
+}
+
+function toggleTodo(id) {
+    todos = todos.map((todo) => {
+        if (todo.id === id) {
+            return { ...todo, completed: !todo.completed };
+        }
+        return todo;
+    });
+    saveTodos();
+    renderTodos();
+}
+
+function deleteTodo(id) {
+    todos = todos.filter((todo) => todo.id !== id);
+    saveTodos();
+    renderTodos();
+}
+
+function loadTodos() {
+    const storedTodos = localStorage.getItem("todos");
+    if (storedTodos) todos = JSON.parse(storedTodos);
+    renderTodos();
+}
+
+filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+        setActiveFilter(filter.getAttribute("data-filter"));
+    });
+});
+
+function setActiveFilter(filter) {
+    currentFilter = filter;
+
+    filters.forEach((item) => {
+        if (item.getAttribute("data-filter") === filter) {
+            item.classList.add("active");
+        } else {
+            item.classList.remove("active");
+        }
+    });
+    renderTodos();
+}
+
+function setDate() {
+    const options = { weekday: "long", month: "short", day: "numaric" };
+    const today = new Date();
+    dateElement.textContent = today.toLocaleDateString("en-US", options);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    loadTodos();
+    updateItemsCount();
+    setDate();
+});
