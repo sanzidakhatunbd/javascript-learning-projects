@@ -6,7 +6,7 @@ const itemsLeft = document.getElementById("items-left");
 const clearCompletedBtn = document.getElementById("clear-completed");
 const emptyState = document.querySelector(".empty-state");
 const dateElement = document.getElementById("date");
-const filters = document.querySelectorAll(".filters");
+const filters = document.querySelectorAll(".filter");
 
 let todos = [];
 let currentFilter = "all";
@@ -26,7 +26,7 @@ function addTodo(text) {
 
     const todo = {
         id: Date.now(),
-        text,
+        text: text.trim(),
         completed: false
     }
     todos.push(todo);
@@ -66,6 +66,7 @@ function filterTodos(filter) {
 
 function renderTodos() {
     todosList.innerHTML = "";
+    checkEmptyState();
 
     const filteredTodos = filterTodos(currentFilter);
 
@@ -155,7 +156,7 @@ function setActiveFilter(filter) {
 }
 
 function setDate() {
-    const options = { weekday: "long", month: "short", day: "numaric" };
+    const options = { weekday: "long", month: "short", day: "numeric" };
     const today = new Date();
     dateElement.textContent = today.toLocaleDateString("en-US", options);
 }
